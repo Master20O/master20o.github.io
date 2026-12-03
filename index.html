@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Динар — AI Engineer | ИИ-агенты, автоматизация и MVP</title>
+  <meta name="description" content="Реализованные AI-системы: мультиагентный сценарист видео, локальный ML-видеомонтаж, аналитика и боты для контент-завода (26 000+ роликов), интерактивные веб-продукты." />
+  <meta name="theme-color" content="#090B10" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://master20o.github.io/" />
+  <meta property="og:title" content="Динар — AI Engineer | ИИ-агенты, автоматизация и MVP" />
+  <meta property="og:description" content="Реализованные AI-системы: мультиагентный сценарист видео, локальный ML-видеомонтаж, аналитика и боты для контент-завода (26 000+ роликов), интерактивные веб-продукты." />
+  <meta property="og:image" content="https://master20o.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Динар — AI Engineer | ИИ-агенты, автоматизация и MVP" />
+  <meta name="twitter:description" content="Реализованные AI-системы: мультиагентный сценарист, локальный ML-видеомонтаж, сквозная аналитика и Telegram-боты." />
+  <meta name="twitter:image" content="https://master20o.github.io/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #090B10;
+      --bg-elevated: #0E121B;
+      --card: #11151E;
+      --card-hover: #151A26;
+      --border: #1E2636;
+      --border-strong: #2B364C;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --subtle: #64748B;
+      --emerald: #10B981;
+      --emerald-dim: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(16, 185, 129, 0.35);
+      --sky: #38BDF8;
+      --sky-dim: rgba(56, 189, 248, 0.1);
+      --sky-border: rgba(56, 189, 248, 0.3);
+      --radius: 14px;
+      --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.07) 0%, transparent 38%),
+        linear-gradient(to right, rgba(30, 38, 54, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 38, 54, 0.22) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 11, 16, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .brand-name span {
+      color: var(--emerald);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      border: 1px solid var(--emerald-border);
+      font-size: 12px;
+      font-weight: 500;
+      color: #A7F3D0;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--card-hover);
+      border-color: var(--sky-border);
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #052E1E;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #34D399;
+      border-color: #34D399;
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 13px;
+      border-radius: 8px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 44px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sky);
+      background: var(--sky-dim);
+      border: 1px solid var(--sky-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.4vw, 46px);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      max-width: 900px;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--muted);
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 16px;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--emerald);
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Sections */
+    .section {
+      padding: 40px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Filter */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .filter-btn.active {
+      background: var(--emerald-dim);
+      border-color: var(--emerald-border);
+      color: #A7F3D0;
+    }
+
+    /* Case Cards */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .case-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .case-card:hover {
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+
+    .case-card.hidden {
+      display: none;
+    }
+
+    .case-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .case-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .case-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald);
+      background: var(--emerald-dim);
+      border: 1px solid var(--emerald-border);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .case-category {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--sky);
+    }
+
+    .case-title {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .pipeline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pipe-step {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-strong);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .pipe-arrow {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--emerald);
+      user-select: none;
+    }
+
+    .case-desc {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .case-points {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .case-points li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 14px;
+      color: #CBD5E1;
+    }
+
+    .case-points li::before {
+      content: "›";
+      position: absolute;
+      left: 2px;
+      top: 0;
+      color: var(--emerald);
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .case-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .stack-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .demo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--sky-dim);
+      border: 1px solid var(--sky-border);
+      color: #BAE6FD;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+
+    .demo-link:hover {
+      background: rgba(56, 189, 248, 0.2);
+    }
+
+    /* Tech Stack */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .stack-col {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .stack-col h3 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stack-col h3::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: var(--sky);
+    }
+
+    .stack-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    /* Contacts Footer */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(56, 189, 248, 0.06)), var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .contact-box h2 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .contact-box p {
+      font-size: 14px;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-note {
+      padding: 26px 0 42px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--subtle);
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #0F172A;
+      color: #A7F3D0;
+      border: 1px solid var(--emerald-border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stack-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 40px 0 28px;
+      }
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+      .case-card {
+        padding: 18px;
+      }
+      .status-pill {
+        display: none;
+      }
+    }
+
+    /* Print / PDF mode */
+    @media print {
+      @page {
+        margin: 12mm;
+        size: A4;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        background-image: none !important;
+        color: #0F172A !important;
+        font-size: 11px;
+        line-height: 1.45;
+      }
+      .header, .filter-bar, .no-print, .toast {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #CBD5E1;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .hero {
+        padding: 0 0 12px;
+      }
+      .hero h1 {
+        font-size: 20px;
+        color: #0F172A;
+        margin-bottom: 6px;
+      }
+      .hero-lead {
+        font-size: 12px;
+        color: #334155;
+        margin-bottom: 12px;
+      }
+      .hero-eyebrow {
+        display: none;
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+      }
+      .metric-card, .case-card, .stack-col, .contact-box {
+        background: #FFFFFF !important;
+        border: 1px solid #CBD5E1 !important;
+        color: #0F172A !important;
+        break-inside: avoid;
+        padding: 10px 12px;
+      }
+      .metric-value {
+        font-size: 14px;
+        color: #047857 !important;
+      }
+      .metric-label, .case-desc, .case-points li, .section-subtitle {
+        color: #334155 !important;
+        font-size: 11px;
+      }
+      .case-card.hidden {
+        display: block !important;
+      }
+      .case-title {
+        font-size: 13.5px;
+        margin-bottom: 6px;
+      }
+      .pipeline {
+        background: #F8FAFC !important;
+        border-color: #E2E8F0 !important;
+        padding: 6px 8px;
+        margin-bottom: 8px;
+      }
+      .pipe-step, .tag {
+        background: #FFFFFF !important;
+        border-color: #CBD5E1 !important;
+        color: #1E293B !important;
+        font-size: 10px;
+        padding: 2px 6px;
+      }
+      .stack-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+      .section {
+        padding: 12px 0;
+      }
+      .section-title {
+        font-size: 16px;
+      }
+      a {
+        color: #0369A1 !important;
+        text-decoration: underline;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="#" class="brand-name">Динар <span>// AI Engineer</span></a>
+        <span class="status-pill"><span class="status-dot"></span>Открыт к проектам и full-time</span>
+      </div>
+      <div class="nav-group">
+        <nav class="nav-links">
+          <a href="#cases">Кейсы</a>
+          <a href="#stack">Стек</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+        <a href="https://t.me/soixa_offi" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Telegram ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="print-only">
+      <strong>Динар — AI Engineer / Инженер по автоматизации бизнес-процессов</strong><br />
+      Telegram: @soixa_offi · Тел.: +7 (977) 695-97-25 · Портфолио: https://master20o.github.io/ · GitHub: https://github.com/Master20O
+    </div>
+
+    <section class="hero">
+      <div class="hero-eyebrow">LLM-агенты · Мультимодальный AI · Автоматизация и MVP</div>
+      <h1>Проектирую и внедряю ИИ-агентов, мультимодальные пайплайны и автоматизацию бизнес-процессов</h1>
+      <p class="hero-lead">
+        Превращаю ручную рутину команд в работающие системы: от мультиагентных LLM-конвейеров и локальной обработки видео/аудио до Telegram-ботов, сквозной аналитики и веб-сервисов под ключ.
+      </p>
+
+      <div class="hero-actions no-print">
+        <a href="https://t.me/soixa_offi" target="_blank" rel="noopener" class="btn btn-primary">Написать в Telegram (@soixa_offi)</a>
+        <button type="button" class="btn" id="copy-phone-btn">Скопировать телефон: +7 (977) 695-97-25</button>
+        <button type="button" class="btn" onclick="window.print()">Версия для печати / PDF</button>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value">26 000+</div>
+          <div class="metric-label">публикаций в контуре сквозной аналитики соцсетей и маркетплейсов</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">Multi-Agent</div>
+          <div class="metric-label">продакшн-связки Gemini + Claude Opus / Sonnet + Browser MCP</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">On-Device ML</div>
+          <div class="metric-label">локальный пайплайн речи, звука и видео на Apple Silicon</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value">7 систем</div>
+          <div class="metric-label">доведённых от бизнес-боли до ежедневного использования</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Реализованные проекты и кейсы</h2>
+          <p class="section-subtitle">Приоритет — продакшн-системы с ИИ, автоматизацией рутины и измеримой пользой для бизнеса</p>
+        </div>
+      </div>
+
+      <div class="filter-bar no-print" role="tablist" aria-label="Фильтр проектов">
+        <button class="filter-btn active" data-filter="all">Все (7)</button>
+        <button class="filter-btn" data-filter="ai">AI &amp; Мультиагенты</button>
+        <button class="filter-btn" data-filter="bots">Боты и Автоматизация</button>
+        <button class="filter-btn" data-filter="web">Аналитика и Web</button>
+        <button class="filter-btn" data-filter="infra">Инфраструктура</button>
+      </div>
+
+      <div class="cases-grid">
+        <!-- Case 1 -->
+        <article class="case-card" data-tags="ai bots">
+          <div class="case-top">
+            <div class="case-meta">
+              <span class="case-num">CASE 01</span>
+              <span class="case-category">AI &amp; Мультиагенты · LLM Pipeline</span>
+            </div>
+          </div>
+          <h3 class="case-title">Мультиагентный AI-конвейер «Бот-сценарист» для продюсера Reels / Shorts</h3>
+          <div class="pipeline" aria-label="Архитектура пайплайна">
+            <span class="pipe-step">Ссылка в TG</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step">Telethon + MP4</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step">Gemini (мультимодальный разбор)</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step">Claude Opus (сценарий + товар)</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step">Claude Sonnet (QC-ревью)</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step">Готовый сценарий</span>
+          </div>
+          <p class="case-desc">
+            Автоматизация работы продюсера коротких видео: вместо многочасового ручного разбора референсов пользователь просто закидывает ссылки в Telegram и получает готовый продающий сценарий.
+          </p>
+          <ul class="case-points">
+            <li>Посекундный мультимодальный анализ исходника: хук 0–3 сек, сцены и таймкоды, ракурсы, дословная речь, триггеры удержания, CTA и строгое отделение фактов от гипотез.</li>
+            <li>Разделение ролей моделей: аналитик (Gemini), главный сценарист с адаптацией под карточку товара из базы знаний (Claude Opus) и агент контроля качества (Claude Sonnet).</li>
+            <li>Очередь задач в SQLite, дедупликация ссылок, нормализация вывода по JSON Schema и устойчивая обработка партий роликов.</li>
+          </ul>
+          <div class="case-footer">
+            <div class="stack-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Telethon</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Gemini</span>
+              <span class="tag">Claude Opus / Sonnet</span>
+              <span class="tag">Chrome DevTools MCP</span>
+              <span class="tag">JSON Schema</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 2 -->
+        <article class="case-card" data-tags="ai">
+          <div class="case-top">
+            <div class="case-meta">
+              <span class="case-num">CASE 02</span>
+              <span class="case-category">On-Device ML · Computer Vision &amp; Audio</span>
+            </div>
+          </div>
+          <h3 class="case-title">Локальный AI-комплекс автоматического видеомонтажа (горизонтальные и вертикальные видео)</h3>
+          <div class="pipeline" aria-label="Архитектура пайплайна">
+            <span class="pipe-step">Исходники с камеры/SSD</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step">GigaAM / Whisper + VAD</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step">Вырезка дублей и пауз</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step">DeepFilterNet (−16 LUFS)</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step">YuNet кроп + B-roll</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step">Финальный MP4</span>
+          </div>
+          <p class="case-desc">
+            Десктопный ML-конвейер на Apple Silicon для автомонтажа длинных горизонтальных выпусков стилиста с перебивками образов и параллельной ветки под короткие вертикальные ролики.
+          </p>
+          <ul class="case-points">
+            <li>Запуск одной командой напрямую из папки или с внешнего накопителя без ручной подготовки и переименования файлов.</li>
+            <li>Пословная расшифровка речи (GigaAM для русского, Whisper для других языков) + Silero VAD для автоматического удаления пауз, оговорок и неудачных дублей.</li>
+            <li>Синхронизация камеры и внешнего микрофона по звуковой волне, нейросетевое шумоподавление DeepFilterNet, автокадрирование лица (CoreML / YuNet) и аппаратный рендер FFmpeg VideoToolbox.</li>
+          </ul>
+          <div class="case-footer">
+            <div class="stack-tags">
+              <span class="tag">Python (arm64)</span>
+              <span class="tag">FFmpeg VideoToolbox</span>
+              <span class="tag">GigaAM</span>
+              <span class="tag">Whisper / mlx-whisper</span>
+              <span class="tag">Silero VAD</span>
+              <span class="tag">DeepFilterNet</span>
+              <span class="tag">CoreML / YuNet</span>
+              <span class="tag">Playwright</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 3 -->
+        <article class="case-card" data-tags="bots web">
+          <div class="case-top">
+            <div class="case-meta">
+              <span class="case-num">CASE 03</span>
+              <span class="case-category">Боты и Автоматизация · Продуктовая аналитика</span>
+            </div>
+          </div>
+          <h3 class="case-title">Сквозная аналитика и Telegram-система управления «контент-заводом» (e-com на WB / Ozon)</h3>
+          <div class="pipeline" aria-label="Архитектура пайплайна">
+            <span class="pipe-step">Соцсети + WB/Ozon API</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step">Python ETL + PostgreSQL + n8n</span>
+            <span class="pipe-arrow">→</span>
+            <span class="pipe-step">React-дашборд (26 000+ роликов)</span>
+            <span class="pipe-arrow">↔</span>
+            <span class="pipe-step">TG-бот куратора и креаторов</span>
+          </div>
+          <p class="case-desc">
+            Развитие продукта от MVP веб-дашборда до полноценной операционной Telegram-системы, которая сняла с кураторов ручной контроль десятков авторов.
+          </p>
+          <ul class="case-points">
+            <li>Сбор и нормализация данных по 26 000+ публикациям из Instagram, YouTube, TikTok, VK и Pinterest в связке с воронкой продаж WB и Ozon (переходы, корзины, заказы по артикулам).</li>
+            <li>Автоматизация контроля норм: бот сам отслеживает план по дням, отправляет предупреждения отстающим, ведёт счётчик страйков (0/3–3/3) и шлёт еженедельные сводки команде.</li>
+            <li>Интерактивные процессы в боте: креаторы видят свою аналитику и могут оспорить незачтённый ролик, куратору приходит карточка «Засчитать / Отклонить» с автоснятием страйка при закрытии нормы, а также выдача выходных и каникул с пересчётом плана.</li>
+          </ul>
+          <div class="case-footer">
+            <div class="stack-tags">
+              <span class="tag">Python</span>
+              <span class="tag">React</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Telegram Bot API</span>
+              <span class="tag">n8n</span>
+              <span class="tag">WB / Ozon API</span>
+              <span class="tag">Google Sheets API</span>
+              <span class="tag">yt-dlp / Apify</span>
+              <span class="tag">Cloudflare Workers</span>
+              <span class="tag">Docker</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 4 -->
+        <article class="case-card" data-tags="web">
+          <div class="case-top">
+            <div class="case-meta">
+              <span class="case-num">CASE 04</span>
+              <span class="case-category">Интерактивный Web · Инженерный инструмент</span>
+            </div>
+          </div>
+          <h3 class="case-title">Интерактивный веб-проектировщик освещения, выключателей и розеток квартиры</h3>
+          <p class="case-desc">
+            Веб-приложение, позволяющее заказчику ремонта наглядно протестировать логику света и розеток в браузере до начала черновых работ и выгрузить безошибочное ТЗ для электрика.
+          </p>
+          <ul class="case-points">
+            <li>Интерактивная карта (38 точек света, 35 каналов, 23 поста управления, проходные и мастер-выключатели): клик по выключателю подсвечивает зоны света, элементы можно перетаскивать под свои сценарии.</li>
+            <li>Полный пакет монтажной документации: автономная офлайн-HTML-схема для смартфона мастера, PDF-альбом, ведомости точек и постов в CSV/XLSX.</li>
+          </ul>
+          <div class="case-footer">
+            <div class="stack-tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML5 / CSS3 / SVG</span>
+              <span class="tag">GitHub Pages</span>
+              <span class="tag">XLSX / PDF / CSV Export</span>
+            </div>
+            <a href="https://master20o.github.io/remont-lighting-plan/" target="_blank" rel="noopener" class="demo-link">Открыть живое демо ↗</a>
+          </div>
+        </article>
+
+        <!-- Case 5 -->
+        <article class="case-card" data-tags="web bots">
+          <div class="case-top">
+            <div class="case-meta">
+              <span class="case-num">CASE 05</span>
+              <span class="case-category">FinOps &amp; ERP · Товарный бизнес</span>
+            </div>
+          </div>
+          <h3 class="case-title">Система управленческого учёта и юнит-экономики для бизнеса с Китаем (аналог «МойСклад»)</h3>
+          <p class="case-desc">
+            Кастомный учётный контур для небольшой товарной компании, адаптированный под закупку, карго-логистику из Китая, движение партий и расчёт реальной маржинальности.
+          </p>
+          <ul class="case-points">
+            <li>Быстрая обкатка бизнес-логики в связанных Google Таблицах на живых операциях: модель гибко дорабатывается под меняющиеся процессы компании.</li>
+            <li>Спроектирована как прототип с чёткой структурой сущностей для последующей миграции в полноценное веб-приложение.</li>
+          </ul>
+          <div class="case-footer">
+            <div class="stack-tags">
+              <span class="tag">Unit Economics</span>
+              <span class="tag">Google Sheets Architecture</span>
+              <span class="tag">Data Modeling</span>
+              <span class="tag">ERP Prototyping</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 6 -->
+        <article class="case-card" data-tags="infra">
+          <div class="case-top">
+            <div class="case-meta">
+              <span class="case-num">CASE 06</span>
+              <span class="case-category">Сети · Инфраструктура</span>
+            </div>
+          </div>
+          <h3 class="case-title">Отказоустойчивая VPN-инфраструктура с умным Split Tunneling (US + RU)</h3>
+          <p class="case-desc">
+            Личный сервер в США, обеспечивающий бесперебойную работу с зарубежными AI-платформами и US-only функциями нейросетей при полном сохранении прямого доступа к российским сервисам.
+          </p>
+          <ul class="case-points">
+            <li>Протокол VLESS + XTLS-Reality (Xray в Docker) с маскировкой трафика под стандартный TLS 1.3 и закрытой панелью управления через SSH-туннель.</li>
+            <li>Настроенные правила маршрутизации (sing-box) для macOS и iOS: банки, Госуслуги, маркетплейсы и `.ru` домены идут напрямую с локального IP без выключения VPN.</li>
+          </ul>
+          <div class="case-footer">
+            <div class="stack-tags">
+              <span class="tag">Linux VPS</span>
+              <span class="tag">Docker</span>
+              <span class="tag">Xray (VLESS + Reality)</span>
+              <span class="tag">sing-box Routing</span>
+              <span class="tag">SSH Tunneling</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 7 -->
+        <article class="case-card" data-tags="web">
+          <div class="case-top">
+            <div class="case-meta">
+              <span class="case-num">CASE 07</span>
+              <span class="case-category">Python · Data Analysis</span>
+            </div>
+          </div>
+          <h3 class="case-title">Аналитическая система расчёта торговых сигналов (crypto-agent)</h3>
+          <p class="case-desc">
+            Персональный алгоритмический советник для анализа рыночных данных бессрочных фьючерсов Bybit и расчёта точек входа/выхода с учётом риск-менеджмента.
+          </p>
+          <ul class="case-points">
+            <li>Строгая типизация и валидация данных на Pydantic, хранение и быстрая обработка временных рядов в Pandas / NumPy / PyArrow.</li>
+            <li>Автоматизированное покрытие логики тестами Pytest и линтером Ruff.</li>
+          </ul>
+          <div class="case-footer">
+            <div class="stack-tags">
+              <span class="tag">Python 3.12</span>
+              <span class="tag">Pydantic</span>
+              <span class="tag">HTTPX</span>
+              <span class="tag">Pandas / NumPy</span>
+              <span class="tag">PyArrow</span>
+              <span class="tag">Pytest</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Технологический стек</h2>
+          <p class="section-subtitle">Инструменты, на которых собраны и работают проекты выше</p>
+        </div>
+      </div>
+
+      <div class="stack-grid">
+        <div class="stack-col">
+          <h3>LLM, Multi-Agent &amp; ML</h3>
+          <div class="stack-list">
+            <span class="tag">AI Agents</span>
+            <span class="tag">Multi-Agent Orchestration</span>
+            <span class="tag">Gemini (Multimodal)</span>
+            <span class="tag">Claude Opus / Sonnet</span>
+            <span class="tag">OpenAI API</span>
+            <span class="tag">Prompt Engineering</span>
+            <span class="tag">Structured Outputs / JSON Schema</span>
+            <span class="tag">Chrome DevTools MCP</span>
+            <span class="tag">Whisper / GigaAM</span>
+            <span class="tag">Silero VAD</span>
+            <span class="tag">DeepFilterNet</span>
+            <span class="tag">CoreML / OpenCV</span>
+          </div>
+        </div>
+
+        <div class="stack-col">
+          <h3>Python, Боты и Автоматизация</h3>
+          <div class="stack-list">
+            <span class="tag">Python 3.12</span>
+            <span class="tag">Telegram Bot API</span>
+            <span class="tag">Telethon</span>
+            <span class="tag">n8n</span>
+            <span class="tag">Playwright</span>
+            <span class="tag">FFmpeg</span>
+            <span class="tag">Pandas / NumPy</span>
+            <span class="tag">Pydantic / HTTPX</span>
+            <span class="tag">WB &amp; Ozon API</span>
+            <span class="tag">Google Sheets API</span>
+            <span class="tag">yt-dlp / Apify</span>
+            <span class="tag">Pytest</span>
+          </div>
+        </div>
+
+        <div class="stack-col">
+          <h3>Данные, Web и Инфраструктура</h3>
+          <div class="stack-list">
+            <span class="tag">JavaScript</span>
+            <span class="tag">React</span>
+            <span class="tag">HTML5 / CSS3 / SVG</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Linux VPS</span>
+            <span class="tag">Cloudflare Workers</span>
+            <span class="tag">Git / GitHub Pages</span>
+            <span class="tag">Xray / sing-box</span>
+            <span class="tag">SSH / fail2ban</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts" class="section">
+      <div class="contact-box">
+        <div>
+          <h2>Открыт к задачам и обсуждению проектов</h2>
+          <p>Ищу роль AI-инженера / инженера по автоматизации бизнес-процессов или сильные проектные задачи, где важен быстрый результат в проде.</p>
+        </div>
+        <div class="contact-links">
+          <a href="https://t.me/soixa_offi" target="_blank" rel="noopener" class="btn btn-primary">Telegram: @soixa_offi ↗</a>
+          <a href="tel:+79776959725" class="btn">+7 (977) 695-97-25</a>
+          <a href="https://github.com/Master20O" target="_blank" rel="noopener" class="btn">GitHub ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Динар · AI Engineer &amp; Automation</span>
+      <span>master20o.github.io</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Номер скопирован в буфер обмена</div>
+
+  <script>
+    (function () {
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.case-card');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterButtons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          cards.forEach((card) => {
+            const tags = (card.dataset.tags || '').split(' ');
+            if (filter === 'all' || tags.includes(filter)) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      const copyBtn = document.getElementById('copy-phone-btn');
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(text) {
+        toast.textContent = text;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          const phone = '+79776959725';
+          try {
+            await navigator.clipboard.writeText(phone);
+            showToast('Телефон +7 977 695-97-25 скопирован');
+          } catch {
+            showToast('Телефон: +7 (977) 695-97-25');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
