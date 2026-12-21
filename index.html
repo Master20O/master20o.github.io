@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Динар — AI Engineer | ИИ-агенты, автоматизация и медиа</title>
-  <meta name="description" content="Собираю ИИ-инструменты для бизнеса: аналитика 26 000+ публикаций и бот Icon Skin, мультиагентная AI-среда с голосом, локальный видеомонтаж на Mac и мобильная витрина с учётом закупок." />
+  <title>Динар — Автоматизация бизнеса и ИИ-системы под ключ</title>
+  <meta name="description" content="Автоматизирую бизнес-процессы и собираю ИИ-инструменты под ключ: сквозная аналитика 26 000+ роликов и Telegram-бот команды, интерактивные оргсхемы с видеоинструкциями, голосовые ассистенты, автомонтаж и интернет-витрины." />
   <meta name="theme-color" content="#090B10" />
 
   <!-- OpenGraph -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://master20o.github.io/" />
-  <meta property="og:title" content="Динар — AI Engineer | ИИ-агенты, автоматизация и медиа" />
-  <meta property="og:description" content="Аналитика 26 000+ публикаций и Telegram-бот, персональная мультиагентная AI-среда с голосовым управлением, локальный автомонтаж 1080p на Mac и интернет-витрина." />
+  <meta property="og:title" content="Динар — Автоматизация бизнеса и ИИ-системы под ключ" />
+  <meta property="og:description" content="Аналитика контент-завода на 26 000+ роликов, оргсхемы с видеоинструкциями для сотрудников, голосовые ассистенты для руководителя, автомонтаж на Mac и интернет-магазины." />
   <meta property="og:image" content="https://master20o.github.io/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Динар — AI Engineer | ИИ-агенты, автоматизация и медиа" />
-  <meta name="twitter:description" content="ИИ-агенты, сквозная аналитика контент-завода, голосовой ассистент, локальный видеомонтаж на Mac и веб-инструменты." />
+  <meta name="twitter:title" content="Динар — Автоматизация бизнеса и ИИ-системы под ключ" />
+  <meta name="twitter:description" content="Сквозная аналитика, Telegram-боты, оргсхемы и видеоинструкции для команд, голосовые ассистенты и автоматизация контента." />
   <meta name="twitter:image" content="https://master20o.github.io/og-image.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,10 +38,13 @@
       --subtle: #64748B;
       --emerald: #10B981;
       --emerald-dim: rgba(16, 185, 129, 0.12);
-      --emerald-border: rgba(16, 185, 129, 0.35);
+      --emerald-border: rgba(16, 185, 129, 0.36);
       --sky: #38BDF8;
       --sky-dim: rgba(56, 189, 248, 0.10);
-      --sky-border: rgba(56, 189, 248, 0.30);
+      --sky-border: rgba(56, 189, 248, 0.32);
+      --amber: #F59E0B;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.40);
       --radius: 16px;
       --radius-sm: 10px;
       --font-sans: 'Onest', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -82,7 +85,7 @@
 
     .container {
       width: 100%;
-      max-width: 1140px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 24px;
     }
@@ -92,7 +95,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(9, 11, 16, 0.86);
+      background: rgba(9, 11, 16, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
@@ -234,14 +237,14 @@
       line-height: 1.14;
       letter-spacing: -0.025em;
       font-weight: 700;
-      max-width: 880px;
+      max-width: 900px;
       margin-bottom: 18px;
     }
 
     .hero-lead {
       font-size: clamp(16px, 2vw, 19px);
       color: var(--muted);
-      max-width: 780px;
+      max-width: 800px;
       margin-bottom: 28px;
       line-height: 1.65;
     }
@@ -273,7 +276,7 @@
 
     .metric-value {
       font-family: var(--font-mono);
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 600;
       color: var(--emerald);
       margin-bottom: 6px;
@@ -288,7 +291,7 @@
 
     /* Sections */
     .section {
-      padding: 44px 0;
+      padding: 46px 0;
       scroll-margin-top: 76px;
     }
 
@@ -302,63 +305,16 @@
     }
 
     .section-title {
-      font-size: clamp(24px, 3vw, 28px);
+      font-size: clamp(24px, 3vw, 30px);
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
     .section-subtitle {
-      font-size: 14.5px;
+      font-size: 15px;
       color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* Value cards */
-    .value-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .value-card {
-      background: linear-gradient(160deg, rgba(56, 189, 248, 0.04), transparent 55%), var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .value-card:hover {
-      border-color: var(--border-strong);
-      transform: translateY(-2px);
-    }
-
-    .value-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--emerald-dim);
-      border: 1px solid var(--emerald-border);
-      color: var(--emerald);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .value-card h3 {
-      font-size: 17px;
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--text);
-    }
-
-    .value-card p {
-      font-size: 14.5px;
-      color: var(--muted);
-      line-height: 1.55;
+      margin-top: 6px;
+      max-width: 740px;
     }
 
     /* Filter */
@@ -413,25 +369,25 @@
     .case-card:hover {
       border-color: var(--border-strong);
       background: var(--card-hover);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.34);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
     }
 
     .case-card.hidden {
       display: none;
     }
 
-    /* Featured Case */
+    /* Flagship Featured Case */
     .case-featured {
       grid-column: 1 / -1;
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      align-items: center;
-      gap: clamp(24px, 3.6vw, 44px);
-      padding: clamp(24px, 3.6vw, 38px);
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+      align-items: start;
+      gap: clamp(24px, 3.2vw, 40px);
+      padding: clamp(24px, 3.4vw, 38px);
       border-color: var(--emerald-border);
       background:
-        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.14), transparent 55%),
-        linear-gradient(125deg, rgba(16, 185, 129, 0.09), transparent 58%),
+        radial-gradient(circle at 86% 24%, rgba(16, 185, 129, 0.14), transparent 55%),
+        linear-gradient(125deg, rgba(16, 185, 129, 0.08), transparent 58%),
         var(--card);
     }
 
@@ -443,10 +399,41 @@
       padding: 0;
     }
 
+    .case-featured-media-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
     .case-featured .case-media {
+      border-radius: 14px;
+      border: 1px solid rgba(16, 185, 129, 0.36);
+      box-shadow: 0 0 42px rgba(16, 185, 129, 0.15), 0 14px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    .featured-summary-box {
+      background: rgba(14, 18, 27, 0.85);
+      border: 1px solid var(--emerald-border);
       border-radius: 12px;
-      border: 1px solid rgba(16, 185, 129, 0.32);
-      box-shadow: 0 0 42px rgba(16, 185, 129, 0.14), 0 12px 28px rgba(0, 0, 0, 0.45);
+      padding: 16px 18px;
+      font-size: 14.5px;
+      color: var(--text-soft);
+      line-height: 1.55;
+    }
+
+    .featured-summary-box strong {
+      color: #A7F3D0;
+      font-weight: 600;
+    }
+
+    /* Case Highlight (New Case #2) */
+    .case-new {
+      border-color: var(--sky-border);
+      background: linear-gradient(160deg, rgba(56, 189, 248, 0.07), transparent 45%), var(--card);
+    }
+
+    .case-new:hover {
+      border-color: var(--sky);
     }
 
     /* Case Media */
@@ -473,15 +460,7 @@
 
     .case-card:hover .case-media img,
     .case-media:focus-visible img {
-      transform: scale(1.035);
-    }
-
-    .case-media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(9, 11, 16, 0.35), transparent 45%);
-      pointer-events: none;
+      transform: scale(1.025);
     }
 
     .zoom-badge {
@@ -492,13 +471,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
-      background: rgba(9, 11, 16, 0.72);
+      background: rgba(9, 11, 16, 0.78);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      border: 1px solid rgba(148, 163, 184, 0.28);
       color: var(--text);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 500;
       opacity: 0;
       transform: translateY(4px);
@@ -520,13 +499,45 @@
       flex: 1;
     }
 
+    .case-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
     .case-category {
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 500;
       color: var(--emerald);
       letter-spacing: 0.01em;
-      margin-bottom: 10px;
+    }
+
+    .badge-new {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--amber-dim);
+      border: 1px solid var(--amber-border);
+      color: #FDE68A;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .badge-flagship {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      border: 1px solid var(--emerald-border);
+      color: #A7F3D0;
+      font-size: 11.5px;
+      font-weight: 600;
     }
 
     .case-title {
@@ -539,7 +550,7 @@
     }
 
     .case-featured .case-title {
-      font-size: clamp(24px, 3vw, 32px);
+      font-size: clamp(24px, 2.8vw, 31px);
       line-height: 1.2;
       margin-bottom: 14px;
     }
@@ -549,6 +560,11 @@
       color: var(--muted);
       line-height: 1.6;
       margin-bottom: 18px;
+    }
+
+    .case-desc strong {
+      color: var(--text-soft);
+      font-weight: 600;
     }
 
     .case-results {
@@ -569,14 +585,14 @@
     .case-points {
       list-style: none;
       display: grid;
-      gap: 9px;
+      gap: 10px;
     }
 
     .case-points li {
       position: relative;
       padding-left: 18px;
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 14.5px;
+      line-height: 1.52;
       color: var(--text-soft);
     }
 
@@ -621,7 +637,62 @@
       transform: translateY(-1px);
     }
 
-    /* Tech Stack */
+    /* Business Solutions Section */
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .solution-card {
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.045), transparent 55%), var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    }
+
+    .solution-card:hover {
+      border-color: var(--emerald-border);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .solution-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--emerald-dim);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .solution-card:nth-child(even) .solution-icon {
+      background: var(--sky-dim);
+      border-color: var(--sky-border);
+      color: var(--sky);
+    }
+
+    .solution-card h3 {
+      font-size: 17.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .solution-card p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    /* Tech Stack (for tech leads) */
     .stack-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -702,7 +773,7 @@
     .contact-box p {
       font-size: 15px;
       color: var(--muted);
-      max-width: 560px;
+      max-width: 580px;
       line-height: 1.6;
     }
 
@@ -735,14 +806,14 @@
       border-radius: 16px;
       background: #0B0F17;
       color: var(--text);
-      max-width: min(94vw, 1120px);
+      max-width: min(94vw, 1140px);
       max-height: 92vh;
       overflow: hidden;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.72);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75);
     }
 
     dialog.lightbox::backdrop {
-      background: rgba(4, 6, 10, 0.84);
+      background: rgba(4, 6, 10, 0.85);
       backdrop-filter: blur(8px);
     }
 
@@ -760,8 +831,8 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      border: 1px solid rgba(148, 163, 184, 0.3);
-      background: rgba(9, 11, 16, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(9, 11, 16, 0.82);
       color: var(--text);
       font-size: 20px;
       line-height: 1;
@@ -787,7 +858,7 @@
 
     .lightbox-caption {
       padding: 14px 20px;
-      font-size: 14px;
+      font-size: 14.5px;
       color: var(--text-soft);
       border-top: 1px solid var(--border);
       background: var(--card);
@@ -817,11 +888,13 @@
       transform: translateY(0);
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 980px) {
       .metrics-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
-      .value-grid,
+      .solutions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .stack-grid {
         grid-template-columns: 1fr;
       }
@@ -831,7 +904,8 @@
     }
 
     @media (max-width: 740px) {
-      .cases-grid {
+      .cases-grid,
+      .solutions-grid {
         grid-template-columns: minmax(0, 1fr);
       }
     }
@@ -901,7 +975,7 @@
         grid-template-columns: repeat(4, 1fr);
         gap: 8px;
       }
-      .value-grid,
+      .solutions-grid,
       .stack-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 8px;
@@ -910,14 +984,14 @@
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
       }
-      .metric-card, .value-card, .case-card, .stack-col, .contact-box {
+      .metric-card, .solution-card, .case-card, .stack-col, .contact-box, .featured-summary-box {
         background: #FFFFFF !important;
         border: 1px solid #CBD5E1 !important;
         color: #0F172A !important;
         box-shadow: none !important;
         break-inside: avoid;
       }
-      .metric-card, .value-card, .stack-col, .contact-box {
+      .metric-card, .solution-card, .stack-col, .contact-box {
         padding: 10px 12px;
       }
       .case-featured {
@@ -928,17 +1002,14 @@
       .case-body {
         padding: 12px;
       }
-      .case-media {
+      .case-media, .solution-icon {
         display: none !important;
-      }
-      .value-icon {
-        display: none;
       }
       .metric-value {
         font-size: 14px;
         color: #047857 !important;
       }
-      .metric-label, .value-card p, .case-desc, .case-points li, .section-subtitle, .contact-box p {
+      .metric-label, .solution-card p, .case-desc, .case-points li, .section-subtitle, .contact-box p, .featured-summary-box {
         color: #334155 !important;
         font-size: 11px;
       }
@@ -957,7 +1028,7 @@
         padding-top: 8px;
         border-top-color: #E2E8F0;
       }
-      .case-points strong, .case-category {
+      .case-points strong, .case-category, .featured-summary-box strong {
         color: #047857 !important;
       }
       .case-points li::before {
@@ -988,14 +1059,14 @@
   <header class="header">
     <div class="container header-inner">
       <div class="brand">
-        <a href="#" class="brand-name">Динар <span>// AI Engineer</span></a>
-        <span class="status-pill"><span class="status-dot"></span>Открыт к проектам и full-time</span>
+        <a href="#" class="brand-name">Динар <span>// AI и автоматизация</span></a>
+        <span class="status-pill"><span class="status-dot"></span>Открыт к работе и проектам</span>
       </div>
       <div class="nav-group">
         <nav class="nav-links" aria-label="Основная навигация">
-          <a href="#value">Польза</a>
           <a href="#cases">Кейсы</a>
-          <a href="#stack">Стек</a>
+          <a href="#solutions">Для вашего бизнеса</a>
+          <a href="#stack">Технологии</a>
           <a href="#contacts">Контакты</a>
         </nav>
         <a href="https://t.me/soixa_offi" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Telegram ↗</a>
@@ -1005,15 +1076,15 @@
 
   <main class="container">
     <div class="print-only">
-      <strong>Динар — AI Engineer · ИИ-агенты, автоматизация и медиа</strong><br />
+      <strong>Динар — Автоматизация бизнеса и ИИ-системы под ключ</strong><br />
       Telegram: @soixa_offi · Тел.: +7 (977) 695-97-25 · Портфолио: https://master20o.github.io/ · GitHub: https://github.com/Master20O
     </div>
 
     <section class="hero">
-      <div class="hero-eyebrow">AI Engineer · ИИ-агенты · Автоматизация и медиа</div>
-      <h1>Собираю ИИ-инструменты, которыми команды реально пользуются</h1>
+      <div class="hero-eyebrow">Автоматизация бизнеса · ИИ-системы · Контент и аналитика</div>
+      <h1>Автоматизирую бизнес-процессы и собираю ИИ-инструменты под ключ</h1>
       <p class="hero-lead">
-        Помогаю бизнесу видеть, что работает в контенте и продажах, и убирать повторяющуюся рутину. Делаю понятные рабочие системы под ключ: от Telegram-ботов и сквозной аналитики до мультиагентных сред, локального видеомонтажа и мобильных витрин.
+        Помогаю собственникам и командам навести порядок в цифрах, убрать ручную рутину и ускорить работу отделов — от сквозной аналитики и Telegram-ботов до обучающих видеоинструкций, голосовых ассистентов и интернет-магазинов.
       </p>
 
       <div class="hero-actions no-print">
@@ -1025,207 +1096,205 @@
       <div class="metrics-grid">
         <div class="metric-card">
           <div class="metric-value">26 000+</div>
-          <div class="metric-label">публикаций в аналитике контент-команды Icon Skin</div>
+          <div class="metric-label">роликов в единой аналитике контент-завода Icon Skin</div>
         </div>
         <div class="metric-card">
-          <div class="metric-value">160+</div>
-          <div class="metric-label">автотестов в мультиагентной AI-среде и голосовом интерфейсе</div>
+          <div class="metric-value">5 соцсетей + 2 МП</div>
+          <div class="metric-label">связал контент с воронкой Wildberries и Ozon</div>
         </div>
         <div class="metric-card">
-          <div class="metric-value">177</div>
-          <div class="metric-label">готовых AI-клипов и выпуски по 28–34 мин на Mac</div>
+          <div class="metric-value">177 клипов</div>
+          <div class="metric-label">библиотека AI-видео и автосборка выпусков по 30+ мин</div>
         </div>
         <div class="metric-card">
-          <div class="metric-value">7 кейсов</div>
-          <div class="metric-label">AI, видеопродакшн, аналитика, e-com и интерактивный веб</div>
+          <div class="metric-value">Любой процесс</div>
+          <div class="metric-label">от продаж и обучения команды до склада и контента</div>
         </div>
-      </div>
-    </section>
-
-    <section id="value" class="section">
-      <div class="section-head">
-        <div>
-          <h2 class="section-title">Чем я полезен бизнесу</h2>
-          <p class="section-subtitle">Начинаю с реальных процессов команды и собираю инструмент, который приживается в ежедневной работе</p>
-        </div>
-      </div>
-
-      <div class="value-grid">
-        <article class="value-card">
-          <div class="value-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 3v18h18" />
-              <path d="m19 9-5 5-4-4-3 3" />
-            </svg>
-          </div>
-          <h3>Свожу данные в понятную картину</h3>
-          <p>Связываю контент, соцсети и воронки продаж в одном окне, чтобы решения опирались на цифры.</p>
-        </article>
-
-        <article class="value-card">
-          <div class="value-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect width="18" height="10" x="3" y="11" rx="2" />
-              <circle cx="12" cy="5" r="2" />
-              <path d="M12 7v4" />
-              <line x1="8" x2="8" y1="16" y2="16" />
-              <line x1="16" x2="16" y1="16" y2="16" />
-            </svg>
-          </div>
-          <h3>Убираю ручную рутину команд</h3>
-          <p>Боты, ИИ-агенты и мобильные интерфейсы берут на себя контроль планов, сводки, резервы и ежедневные сверки.</p>
-        </article>
-
-        <article class="value-card">
-          <div class="value-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="5 3 19 12 5 21 5 3" />
-            </svg>
-          </div>
-          <h3>Ускоряю выпуск видео и контента</h3>
-          <p>От разбора трендов и сценариев до локального автомонтажа и библиотеки AI-вставок.</p>
-        </article>
       </div>
     </section>
 
     <section id="cases" class="section">
       <div class="section-head">
         <div>
-          <h2 class="section-title">Кейсы</h2>
-          <p class="section-subtitle">Нажмите на любую иллюстрацию, чтобы рассмотреть её крупнее</p>
+          <h2 class="section-title">Реализованные кейсы</h2>
+          <p class="section-subtitle">На каждой карточке показан живой экран системы — нажмите на изображение, чтобы рассмотреть детали крупнее</p>
         </div>
       </div>
 
       <div class="filter-bar no-print" role="group" aria-label="Фильтр кейсов">
-        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Все (7)</button>
-        <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI и агенты</button>
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Все (8)</button>
+        <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">Аналитика и боты</button>
+        <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">Команда и ИИ</button>
         <button type="button" class="filter-btn" data-filter="video" aria-pressed="false">Видео и контент</button>
-        <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">Боты и аналитика</button>
-        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Веб и e-com</button>
+        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Магазин и веб</button>
       </div>
 
       <div class="cases-grid">
-        <!-- Case 1: Featured -->
-        <article class="case-card case-featured" id="icon-skin" data-tags="ai data video">
+        <!-- Case 1: Flagship Featured -->
+        <article class="case-card case-featured" id="icon-skin" data-tags="data ai video">
           <div class="case-body">
-            <p class="case-category">Сквозная аналитика · Telegram · AI</p>
-            <h3 class="case-title">Icon Skin: контент-завод, бот команды и AI-сценарист</h3>
-            <p class="case-desc">Команде было важно в одном окне видеть выпуск роликов в соцсетях и то, как на это реагирует воронка маркетплейсов. Я собрал сквозной дашборд, добавил Telegram-бота для ежедневной рутины кураторов и подключил AI-помощника, который разбирает Reels и готовит сценарии под товары.</p>
+            <div class="case-meta-row">
+              <p class="case-category">Сквозная аналитика · Telegram-бот · Сценарии</p>
+              <span class="badge-flagship">Главный кейс</span>
+            </div>
+            <h3 class="case-title">Icon Skin: сквозная аналитика контент-завода, бот команды и помощник по сценариям</h3>
+            <p class="case-desc">
+              <strong>Задача, с которой пришли:</strong> команда выпускала тысячи роликов в пяти соцсетях, но всё держалось на ручных таблицах. Кураторы часами сверяли, кто сдал план, разбирали споры по роликам в личке, а руководство не видело главного — какие авторы и форматы реально приводят покупателей на Wildberries и Ozon. Продюсер вручную отсматривал десятки чужих видео, чтобы придумать сценарии.
+            </p>
             <div class="case-results">
-              <div class="case-results-label">Что получилось</div>
+              <div class="case-results-label">Что я собрал · единая система из 3 частей</div>
               <ul class="case-points">
-                <li><strong>26 000+ публикаций из 5 соцсетей</strong> объединены в аналитике рядом с воронкой Wildberries и Ozon.</li>
-                <li><strong>Telegram-бот снял ручной контроль с кураторов:</strong> следит за планами, присылает сводки и сам пересчитывает норму после апелляций.</li>
-                <li><strong>MVP стабилизирован и подготовлен к передаче IT-команде</strong> с резервным копированием и понятной документацией.</li>
+                <li><strong>Единый экран аналитики на 26 000+ роликов:</strong> система сама собирает статистику из пяти соцсетей и ставит её рядом с воронкой продаж на Wildberries и Ozon (переходы в карточку → корзины → заказы). Сразу видно, что приносит результат.</li>
+                <li><strong>Telegram-бот для кураторов и креаторов:</strong> сам следит за недельными планами, шлёт сводки и напоминания до дедлайна, ведёт предупреждения, разбирает апелляции по спорным роликам кнопками «Засчитать / Отклонить» и пересчитывает норму при отгулах и каникулах.</li>
+                <li><strong>Умный помощник по сценариям Reels:</strong> продюсер отправляет ссылку на удачный ролик в Telegram — система разбирает, чем он цепляет в первые 3 секунды, и готовит сценарий с естественной подачей нужного товара бренда.</li>
               </ul>
             </div>
           </div>
-          <button type="button" class="case-media" data-lightbox-src="assets/case-icon-skin.jpg" data-lightbox-caption="Icon Skin: сквозной дашборд контент-завода, бот кураторов и AI-сценарист" aria-label="Увеличить иллюстрацию кейса Icon Skin">
-            <img src="assets/case-icon-skin.jpg" alt="Сквозная аналитика контент-завода Icon Skin с публикациями из пяти соцсетей и воронкой маркетплейсов" width="1280" height="720" loading="eager" />
-            <span class="zoom-badge">Увеличить ↗</span>
-          </button>
+          <div class="case-featured-media-col">
+            <button type="button" class="case-media" data-lightbox-src="assets/case-icon-skin.jpg" data-lightbox-caption="Icon Skin: сквозная аналитика 26 400+ роликов, воронка WB и Ozon и Telegram-бот кураторов" aria-label="Увеличить экран аналитики Icon Skin">
+              <img src="assets/case-icon-skin.jpg" alt="Экран аналитики контент-завода Icon Skin на 26 400+ роликов с воронкой WB и Ozon и Telegram-ботом кураторов" width="1280" height="800" loading="eager" />
+              <span class="zoom-badge">Увеличить ↗</span>
+            </button>
+            <div class="featured-summary-box">
+              <strong>Итог:</strong> система вышла на стабильную ежедневную работу, настроено автоматическое сохранение всех данных, а весь комплекс вместе с понятными инструкциями подготовлен к передаче штатной IT-команде компании.
+            </div>
+          </div>
         </article>
 
-        <!-- Case 2 -->
+        <!-- Case 2: NEW Org Chart + Video Tutorials -->
+        <article class="case-card case-new" data-tags="ai video">
+          <button type="button" class="case-media" data-lightbox-src="assets/case-org-training.jpg" data-lightbox-caption="Интерактивная оргсхема компании и пошаговые видеоинструкции для каждой должности" aria-label="Увеличить экран интерактивной оргсхемы и видеоуроков">
+            <img src="assets/case-org-training.jpg" alt="Интерактивная оргсхема компании с кликом по должности и всплывающим видеоуроком для сотрудника" width="1280" height="800" loading="lazy" />
+            <span class="zoom-badge">Увеличить ↗</span>
+          </button>
+          <div class="case-body">
+            <div class="case-meta-row">
+              <p class="case-category">Обучение команды · Оргсхема · Видеоуроки</p>
+              <span class="badge-new">Новый кейс</span>
+            </div>
+            <h3 class="case-title">Интерактивная оргсхема компании и видеоинструкции для сотрудников</h3>
+            <p class="case-desc">Когда в компанию приходит новый человек, руководитель или старший менеджер по десять раз объясняет одно и то же на словах. Длинные текстовые регламенты почти никто не читает, а зоны ответственности между отделами размываются.</p>
+            <div class="case-results">
+              <div class="case-results-label">Что получилось</div>
+              <ul class="case-points">
+                <li><strong>Интерактивная карта компании:</strong> наглядная оргсхема, где по клику на любую должность открываются задачи сотрудника, порядок действий и связи с другими отделами.</li>
+                <li><strong>Пошаговые видеоинструкции под каждую роль:</strong> вместо скучных текстов можно быстро собирать понятные короткие видеоуроки с озвучкой и акцентами (как снять товар, оформить заказ, заполнить отчёт).</li>
+                <li><strong>Быстрый запуск новичков:</strong> сотрудники входят в работу самостоятельно и без ошибок, а руководитель перестаёт тратить время на повторение базовых вещей.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 3: Voice AI Assistant -->
         <article class="case-card" data-tags="ai">
-          <button type="button" class="case-media" data-lightbox-src="assets/case-ai-workspace.jpg" data-lightbox-caption="Персональная мультиагентная AI-среда с голосовым управлением" aria-label="Увеличить иллюстрацию кейса мультиагентной AI-среды">
-            <img src="assets/case-ai-workspace.jpg" alt="Персональная мультиагентная AI-среда с голосовым ассистентом и интерактивными карточками" width="1280" height="720" loading="lazy" />
+          <button type="button" class="case-media" data-lightbox-src="assets/case-ai-workspace.jpg" data-lightbox-caption="Голосовой ИИ-ассистент и команда помощников для руководителя" aria-label="Увеличить экран голосового ИИ-ассистента">
+            <img src="assets/case-ai-workspace.jpg" alt="Экран телефона руководителя с голосовой задачей и готовой сводкой от ИИ-ассистента по базе из 1 800+ документов" width="1280" height="800" loading="lazy" />
             <span class="zoom-badge">Увеличить ↗</span>
           </button>
           <div class="case-body">
-            <p class="case-category">Мультиагентный AI · Голос</p>
-            <h3 class="case-title">Персональная мультиагентная AI-среда с голосовым управлением</h3>
-            <p class="case-desc">Когда ведёшь сразу несколько проектов, контекст и договорённости легко теряются между чатами и заметками. Я собрал единое рабочее пространство, где команда специализированных агентов помогает по задачам, помнит базу знаний и отвечает голосом.</p>
+            <div class="case-meta-row">
+              <p class="case-category">Голосовой ассистент · База знаний · ИИ</p>
+            </div>
+            <h3 class="case-title">Голосовой ИИ-ассистент и команда помощников для руководителя</h3>
+            <p class="case-desc">Когда ведёшь несколько направлений одновременно, важные решения, цифры и договорённости тонут в десятках чатов, таблиц и заметок.</p>
             <div class="case-results">
               <div class="case-results-label">Что получилось</div>
               <ul class="case-points">
-                <li><strong>Голосовой диалог с Mac и телефона:</strong> можно надиктовать задачу на ходу и сразу прослушать короткий итог.</li>
-                <li><strong>Интерактивные карточки и база на 1 800+ документов:</strong> быстрый поиск по заметкам и фоновые радары по нужным темам.</li>
-                <li><strong>160+ автотестов</strong> контролируют стабильную работу агентов и голосового интерфейса.</li>
+                <li><strong>Общение голосом с телефона и ноутбука:</strong> можно надиктовать задачу на ходу и за полминуты прослушать короткий структурированный итог вместо чтения длинных переписок.</li>
+                <li><strong>Единая база знаний на 1 800+ документов:</strong> ассистент за секунды находит нужную информацию по проектам и следит за важными темами в фоне.</li>
+                <li><strong>Высокая надёжность:</strong> ключевые сценарии работы помощников и голосового интерфейса защищены более чем 160 встроенными проверками.</li>
               </ul>
             </div>
           </div>
         </article>
 
-        <!-- Case 3 -->
-        <article class="case-card" data-tags="ai video">
-          <button type="button" class="case-media" data-lightbox-src="assets/case-video-montage.jpg" data-lightbox-caption="Автоматизация видеомонтажа на Mac: длинные выпуски и Reels" aria-label="Увеличить иллюстрацию кейса автоматизации видеомонтажа">
-            <img src="assets/case-video-montage.jpg" alt="Локальная автоматизация видеомонтажа на Apple Silicon для длинных выпусков и вертикальных Reels" width="1280" height="720" loading="lazy" />
+        <!-- Case 4: Auto Video Montage -->
+        <article class="case-card" data-tags="video ai">
+          <button type="button" class="case-media" data-lightbox-src="assets/case-video-montage.jpg" data-lightbox-caption="Автоматический видеомонтаж на Mac: Было → Стало и вертикальные Reels 9:16" aria-label="Увеличить схему автоматического видеомонтажа">
+            <img src="assets/case-video-montage.jpg" alt="Схема автоматического видеомонтажа на Mac: от сырой записи 54 мин до чистого выпуска 34 мин в 1080p и вертикальных Reels" width="1280" height="800" loading="lazy" />
             <span class="zoom-badge">Увеличить ↗</span>
           </button>
           <div class="case-body">
-            <p class="case-category">Локальный ML · Видеопродакшн</p>
-            <h3 class="case-title">Автоматизация видеомонтажа на Mac: длинные выпуски и Reels</h3>
-            <p class="case-desc">Синхронизация камеры и микрофона, чистка звука и вырезка дублей отнимают часы после каждой съёмки. Я собрал локальный монтажный инструмент на Apple Silicon, который берёт на себя повторяющуюся рутину и для больших роликов, и для коротких форматов.</p>
+            <div class="case-meta-row">
+              <p class="case-category">Видеопродакшн · Автомонтаж на Mac</p>
+            </div>
+            <h3 class="case-title">Автоматический видеомонтаж на Mac: от длинных выпусков до Reels</h3>
+            <p class="case-desc">После каждой съёмки часы уходят на монотонную работу: свести камеру с микрофоном, вычистить шум, вырезать паузы и неудачные дубли.</p>
             <div class="case-results">
               <div class="case-results-label">Что получилось</div>
               <ul class="case-points">
-                <li><strong>Готовые выпуски по 28–34 минуты в 1080p:</strong> чистый ровный звук, синхронная дорожка, убраны паузы и лишние дубли.</li>
-                <li><strong>Повторяемое оформление от выпуска к выпуску</strong> за счёт единого визуального стиля и библиотеки вставок.</li>
-                <li><strong>Вертикальные Reels 9:16:</strong> товарные карусели с фото одежды и характеристиками, разговорные и ASMR-сборки.</li>
+                <li><strong>Полные выпуски по 28–34 минуты в Full HD:</strong> чистый ровный звук, синхронная картинка, автоматически убраны паузы и повторы.</li>
+                <li><strong>Единый узнаваемый стиль:</strong> оформление и библиотека вставок применяются стабильно от выпуска к выпуску без ручной пересборки.</li>
+                <li><strong>Вертикальные ролики 9:16:</strong> готовые товарные карусели с фото одежды и характеристиками, а также разговорные и ASMR-форматы.</li>
               </ul>
             </div>
           </div>
         </article>
 
-        <!-- Case 4 -->
+        <!-- Case 5: Mobile Clothing Store -->
         <article class="case-card" data-tags="web data">
-          <button type="button" class="case-media" data-lightbox-src="assets/case-ecommerce.jpg" data-lightbox-caption="Интернет-магазин одежды и контур учёта закупок" aria-label="Увеличить иллюстрацию кейса интернет-магазина одежды">
-            <img src="assets/case-ecommerce.jpg" alt="Мобильная витрина интернет-магазина одежды с каталогом и учётом закупок" width="1280" height="720" loading="lazy" />
+          <button type="button" class="case-media" data-lightbox-src="assets/case-ecommerce.jpg" data-lightbox-caption="Мобильный интернет-магазин одежды и панель учёта закупок и прибыли" aria-label="Увеличить экран мобильного интернет-магазина и панели закупок">
+            <img src="assets/case-ecommerce.jpg" alt="Мобильная витрина магазина одежды с выбором размеров и панель учёта закупок, доставки и прибыли партии" width="1280" height="800" loading="lazy" />
             <span class="zoom-badge">Увеличить ↗</span>
           </button>
           <div class="case-body">
-            <p class="case-category">E-commerce · Витрина и учёт</p>
-            <h3 class="case-title">Интернет-магазин одежды и контур учёта закупок</h3>
-            <p class="case-desc">Покупателю с телефона важно за пару секунд увидеть наличие и свой размер, а владельцу — контролировать резерв и реальную экономику партии. Я с нуля собрал мобильную витрину на реальном каталоге и связал её с учётом закупок.</p>
+            <div class="case-meta-row">
+              <p class="case-category">Интернет-магазин · Склад и закупки</p>
+            </div>
+            <h3 class="case-title">Мобильный интернет-магазин одежды и учёт закупок</h3>
+            <p class="case-desc">Покупателю с телефона важно за секунды увидеть наличие и нужный размер, а владельцу — понимать остатки в резерве, откуда пришёл клиент и сколько реально зарабатывает каждая партия.</p>
             <div class="case-results">
               <div class="case-results-label">Что получилось</div>
               <ul class="case-points">
-                <li><strong>40+ реальных позиций в каталоге:</strong> быстрые фильтры, карточки товара, корзина и резервирование.</li>
-                <li><strong>Воронка и UTM-атрибуция</strong> показывают, откуда приходят посетители и как они доходят до оформления.</li>
-                <li><strong>Закупки, логистика и маржинальность партий</strong> сведены в единую понятную модель учёта.</li>
+                <li><strong>Живая мобильная витрина на 40+ позиций:</strong> быстрые фильтры, удобные карточки, корзина и автоматический резерв товара.</li>
+                <li><strong>Понятная картина по трафику:</strong> сразу видно, с какого канала пришёл покупатель и на каком шаге оформил заказ.</li>
+                <li><strong>Связка с учётом закупок:</strong> себестоимость, доставка и чистая маржа партии сведены в один понятный расчёт.</li>
               </ul>
             </div>
           </div>
         </article>
 
-        <!-- Case 5 -->
-        <article class="case-card" data-tags="ai video">
-          <button type="button" class="case-media" data-lightbox-src="assets/case-ai-video.jpg" data-lightbox-caption="Серийные AI-вставки для блогов и рекламные ролики под ключ" aria-label="Увеличить иллюстрацию кейса серийных AI-вставок">
-            <img src="assets/case-ai-video.jpg" alt="Серийные AI-вставки для блога стилиста и коммерческие AI-ролики" width="1280" height="720" loading="lazy" />
+        <!-- Case 6: Serial AI Video -->
+        <article class="case-card" data-tags="video ai">
+          <button type="button" class="case-media" data-lightbox-src="assets/case-ai-video.jpg" data-lightbox-caption="Библиотека из 177 готовых AI-сцен для роликов, блогов и рекламы" aria-label="Увеличить раскадровку библиотеки AI-видео">
+            <img src="assets/case-ai-video.jpg" alt="Раскадровка из четырёх вертикальных AI-сцен: хук внимания, визуальная сцена, реклама недвижимости и перебивка" width="1280" height="800" loading="lazy" />
             <span class="zoom-badge">Увеличить ↗</span>
           </button>
           <div class="case-body">
-            <p class="case-category">AI-видео · Блоги и реклама</p>
-            <h3 class="case-title">Серийные AI-вставки для блогов и рекламные ролики под ключ</h3>
-            <p class="case-desc">Короткие визуальные сцены помогают удерживать внимание зрителя в выпусках и выделять рекламу без дорогих съёмок. Я собрал библиотеку таких вставок для блога стилиста и делал коммерческие AI-ролики для недвижимости от идеи до финала.</p>
+            <div class="case-meta-row">
+              <p class="case-category">AI-видео · Блоги и реклама</p>
+            </div>
+            <h3 class="case-title">Серийные AI-ролики для блогов и рекламы без дорогих съёмок</h3>
+            <p class="case-desc">Живые съёмки требуют локаций, команды и бюджета, а зритель быстро пролистывает однообразную картинку.</p>
             <div class="case-results">
               <div class="case-results-label">Что получилось</div>
               <ul class="case-points">
-                <li><strong>177 готовых AI-клипов</strong> отобраны и проверены для регулярных выпусков блога стилиста.</li>
-                <li><strong>Около 17 минут материала</strong> в библиотеке — от быстрых визуальных перебивок до коротких сюжетных сцен.</li>
-                <li><strong>Рекламные AI-ролики для недвижимости</strong> доведены под ключ от концепции до готового видео.</li>
+                <li><strong>177 готовых AI-клипов</strong> собраны и отобраны для регулярных выпусков блога стилиста.</li>
+                <li><strong>Около 17 минут оригинальных сцен</strong> — от динамичных визуальных перебивок до коротких историй для удержания внимания.</li>
+                <li><strong>Рекламные ролики для недвижимости</strong> сделаны под ключ от идеи до готового видео.</li>
               </ul>
             </div>
           </div>
         </article>
 
-        <!-- Case 6 -->
+        <!-- Case 7: Interactive Lighting Plan -->
         <article class="case-card" data-tags="web">
-          <button type="button" class="case-media" data-lightbox-src="assets/case-lighting-plan.jpg" data-lightbox-caption="План света и розеток, который можно проверить до монтажа" aria-label="Увеличить иллюстрацию кейса планировщика света">
-            <img src="assets/case-lighting-plan.jpg" alt="Интерактивный план освещения и розеток с проверкой зон света по клику" width="1280" height="720" loading="lazy" />
+          <button type="button" class="case-media" data-lightbox-src="assets/case-lighting-plan.jpg" data-lightbox-caption="Интерактивный план освещения и розеток для ремонта с проверкой в один клик" aria-label="Увеличить экран интерактивного плана освещения">
+            <img src="assets/case-lighting-plan.jpg" alt="Интерактивный план освещения квартиры на 38 точек света с карточкой проверки выключателя в один клик" width="1280" height="800" loading="lazy" />
             <span class="zoom-badge">Увеличить ↗</span>
           </button>
           <div class="case-body">
-            <p class="case-category">Интерактивный веб · Ремонт</p>
-            <h3 class="case-title">План света и розеток, который можно проверить до монтажа</h3>
-            <p class="case-desc">По обычному чертежу трудно понять, какой выключатель за какую лампу отвечает — ошибки часто находятся уже после отделки. Я сделал браузерный симулятор, где заказчик и электрик в один клик проверяют каждую зону освещения.</p>
+            <div class="case-meta-row">
+              <p class="case-category">Интерактивный веб · Ремонт</p>
+            </div>
+            <h3 class="case-title">Интерактивный план света и розеток для ремонта</h3>
+            <p class="case-desc">На обычном чертеже почти невозможно понять, какой выключатель что включает — ошибки всплывают уже после отделки стен.</p>
             <div class="case-results">
               <div class="case-results-label">Что получилось</div>
               <ul class="case-points">
-                <li><strong>38 точек света, 35 каналов и 23 поста управления</strong> на одной наглядной схеме.</li>
-                <li><strong>Проверка любого выключателя в один клик</strong> снимает вопросы до начала электромонтажа.</li>
-                <li><strong>Готовая документация для объекта</strong> выгружается прямо из интерфейса.</li>
+                <li><strong>38 точек света, 35 каналов и 23 выключателя</strong> на одной понятной схеме прямо в браузере.</li>
+                <li><strong>Проверка в один клик:</strong> заказчик и электрик нажимают на любой выключатель и сразу видят, какие зоны загораются.</li>
+                <li><strong>Готовые таблицы для бригады</strong> выгружаются прямо из программы.</li>
               </ul>
               <div class="case-footer-action">
                 <a href="https://master20o.github.io/remont-lighting-plan/" target="_blank" rel="noopener" class="demo-link">Открыть живое демо ↗</a>
@@ -1234,22 +1303,24 @@
           </div>
         </article>
 
-        <!-- Case 7 -->
+        <!-- Case 8: Market Analytics -->
         <article class="case-card" data-tags="data">
-          <button type="button" class="case-media" data-lightbox-src="assets/case-market-analytics.jpg" data-lightbox-caption="Сводки по фьючерсному рынку вместо ручного перебора графиков" aria-label="Увеличить иллюстрацию кейса рыночной аналитики">
-            <img src="assets/case-market-analytics.jpg" alt="Python-инструмент для автоматических сводок по фьючерсному рынку Bybit" width="1280" height="720" loading="lazy" />
+          <button type="button" class="case-media" data-lightbox-src="assets/case-market-analytics.jpg" data-lightbox-caption="Автоматические сводки по рынку Bybit с трендом, уровнями и объёмами" aria-label="Увеличить экран автоматической рыночной сводки">
+            <img src="assets/case-market-analytics.jpg" alt="График рынка с карточкой автоматической сводки Bybit: тренд, уровни поддержки, объёмы и индикаторы" width="1280" height="800" loading="lazy" />
             <span class="zoom-badge">Увеличить ↗</span>
           </button>
           <div class="case-body">
-            <p class="case-category">Python · Рыночная аналитика</p>
-            <h3 class="case-title">Сводки по фьючерсному рынку вместо ручного перебора графиков</h3>
-            <p class="case-desc">Просматривать десятки графиков вручную долго, и легко упустить ключевой уровень. Я собрал Python-инструмент, который автоматически подгружает историю Bybit и за секунды выдаёт структурированную картину по трендам, уровням и объёмам.</p>
+            <div class="case-meta-row">
+              <p class="case-category">Рыночная аналитика · Автосводки</p>
+            </div>
+            <h3 class="case-title">Автоматические сводки по рынку без ручного перебора графиков</h3>
+            <p class="case-desc">Отслеживать десятки графиков вручную долго, и легко пропустить сильный уровень или смену тренда.</p>
             <div class="case-results">
               <div class="case-results-label">Что получилось</div>
               <ul class="case-points">
-                <li><strong>До 2 лет рыночной истории</strong> загружается и обновляется автоматически.</li>
-                <li><strong>EMA, RSI, MACD, ATR, уровни и объёмы</strong> собираются в одну читаемую сводку.</li>
-                <li><strong>105 автотестов</strong> проверяют точность расчётов и стабильность загрузки.</li>
+                <li><strong>Автоматический сбор до 2 лет истории рынка</strong> без ручного экспорта таблиц.</li>
+                <li><strong>Понятная сводка за секунды:</strong> тренд, ключевые уровни, объёмы и основные индикаторы собраны в одном отчёте.</li>
+                <li><strong>Точность расчётов</strong> подтверждена более чем 100 автоматическими проверками.</li>
               </ul>
             </div>
           </div>
@@ -1257,11 +1328,90 @@
       </div>
     </section>
 
+    <section id="solutions" class="section">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Что я могу автоматизировать в вашем бизнесе</h2>
+          <p class="section-subtitle">Почти любую рутину в компании можно превратить в понятный инструмент. Разбираюсь в вашем процессе с нуля и довожу до работающей системы — независимо от ниши.</p>
+        </div>
+      </div>
+
+      <div class="solutions-grid">
+        <article class="solution-card">
+          <div class="solution-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <h3>Продажи и работа с клиентами</h3>
+          <p>Быстрые ответы на заявки в Telegram и на сайте, разбор звонков и переписок, автозаполнение карточек клиентов и напоминания менеджерам.</p>
+        </article>
+
+        <article class="solution-card">
+          <div class="solution-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+          </div>
+          <h3>Обучение и порядок в команде</h3>
+          <p>Интерактивная оргсхема компании, автоматическая сборка коротких видеоинструкций под каждую должность, боты контроля планов и ежедневных отчётов.</p>
+        </article>
+
+        <article class="solution-card">
+          <div class="solution-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+              <path d="M3 6h18" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+          </div>
+          <h3>Маркетплейсы и интернет-магазины</h3>
+          <p>Единые экраны продаж, остатков, рекламы и прибыли, уведомления о проблемах с карточками, мобильные витрины с резервом товара.</p>
+        </article>
+
+        <article class="solution-card">
+          <div class="solution-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+          </div>
+          <h3>Контент и видеопроизводство</h3>
+          <p>Разбор трендов и удачных роликов, подготовка сценариев под ваш продукт, автоматический монтаж длинных и коротких видео, серийные AI-ролики.</p>
+        </article>
+
+        <article class="solution-card">
+          <div class="solution-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18" />
+              <path d="m19 9-5 5-4-4-3 3" />
+            </svg>
+          </div>
+          <h3>Финансы, закупки и документы</h3>
+          <p>Сведение разрозненных таблиц в один понятный отчёт, расчёт себестоимости и прибыли партий, мгновенный поиск по базе договоров и регламентов.</p>
+        </article>
+
+        <article class="solution-card">
+          <div class="solution-icon" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" x2="12" y1="19" y2="22" />
+            </svg>
+          </div>
+          <h3>Контроль бизнеса для руководителя</h3>
+          <p>Личный голосовой ассистент, который утром и вечером присылает короткую выжимку по делам отделов без погружения в десять разных таблиц.</p>
+        </article>
+      </div>
+    </section>
+
     <section id="stack" class="section">
       <div class="section-head">
         <div>
-          <h2 class="section-title">Технологический стек</h2>
-          <p class="section-subtitle">Инструменты, на которых собраны и работают проекты выше</p>
+          <h2 class="section-title">Для техлидов и IT-команд: технологии</h2>
+          <p class="section-subtitle">Инженерная база, на которой работают все проекты выше</p>
         </div>
       </div>
 
@@ -1317,7 +1467,7 @@
       <div class="contact-box">
         <div>
           <h2>Обсудим вашу задачу</h2>
-          <p>Открыт к работе AI-инженером и к проектам по автоматизации. Напишите, что сейчас отнимает время у команды или где не хватает прозрачных данных.</p>
+          <p>Открыт к работе в команде и к проектам по автоматизации бизнеса. Напишите, какой процесс сейчас отнимает время у вас или у сотрудников — предложу понятное решение и покажу, как его запустить.</p>
         </div>
         <div class="contact-links">
           <a href="https://t.me/soixa_offi" target="_blank" rel="noopener" class="btn btn-primary">Telegram: @soixa_offi ↗</a>
@@ -1328,7 +1478,7 @@
     </section>
 
     <footer class="footer-note">
-      <span>Динар · AI Engineer &amp; Automation</span>
+      <span>Динар · Автоматизация бизнеса и ИИ-системы</span>
       <span>master20o.github.io</span>
     </footer>
   </main>
